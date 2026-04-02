@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GetSecured | Your Digital Shield in a Dangerous World</title>
+    <meta name="description" content="GetSecured delivers enterprise-grade cybersecurity for businesses that can't afford a breach. Real-time monitoring, instant response, zero-breach SLA.">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;700&family=Syne:wght@600;700;800&display=swap');
+
+        /* CSS Variables */
+        :root {
+            --bg-primary: #050A14;
+            --bg-secondary: #0C1628;
+            --cyan: #00E5FF;
+            --cyan-glow: rgba(0, 229, 255, 0.4);
+            --red: #FF3D57;
+            --text-primary: #F0F4FF;
+            --text-secondary: #7A90B8;
+            --border: rgba(0, 229, 255, 0.12);
+            
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-primary); color: var(--text-primary); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; position: relative; }
+
+        :focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 4px; }
+
+        .scanlines { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1)); background-size: 100% 4px; pointer-events: none; z-index: 9999; opacity: 0.3; }
+        .hex-grid { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url("data:image/svg+xml,%3Csvg width='60' height='100' viewBox='0 0 60 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l25.98 15v30L30 60 4.02 45V15z' stroke-width='1' stroke='rgba(0,229,255,0.03)' fill='none'/%3E%3C/svg%3E"); z-index: -1; animation: pulse-grid 8s infinite alternate; }
+        @keyframes pulse-grid { 0% { opacity: 0.5; } 100% { opacity: 1; } }
+
+        h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height: 1.1; }
+        h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
+        h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+
+        .text-cyan { color: var(--cyan); }
+        .text-red { color: var(--red); }
+        .text-muted { color: var(--text-secondary); }
+        .font-mono { font-family: var(--font-mono); }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+        .section-padding { padding: 6rem 0; }
+        .text-center { text-align: center; }
+
+        .cyan-gradient-text { background: linear-gradient(90deg, #F0F4FF, var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.8rem 2rem; font-family: var(--font-display); font-weight: 700; border-radius: 50px; text-decoration: none; transition: var(--transition); cursor: pointer; border: none; font-size: 1rem; }
+        .btn-primary { background-color: var(--cyan); color: var(--bg-primary); box-shadow: 0 0 15px var(--cyan-glow); }
+        .btn-primary:hover { box-shadow: 0 0 25px var(--cyan); transform: translateY(-2px); }
+        .btn-ghost { background: transparent; color: var(--text-primary); border: 1px solid var(--border); }
+        .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+        .btn-red { background-color: var(--red); color: var(--text-primary); box-shadow: 0 0 15px rgba(255, 61, 87, 0.4); }
+        .btn-red:hover { box-shadow: 0 0 25px var(--red); transform: translateY(-2px); }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .reveal.revealed { opacity: 1; transform: translateY(0); }
+
+        @keyframes blink { 50% { opacity: 0; } }
+        .blink { animation: blink 1s step-start infinite; }
+
+        .navbar { position: fixed; top: 0; left: 0; width: 100%; padding: 1.5rem 0; z-index: 1000; transition: var(--transition); }
+        .navbar.scrolled { padding: 1rem 0; background: rgba(5, 10, 20, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--cyan); box-shadow: 0 4px 30px rgba(0, 229, 255, 0.1); }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; text-decoration: none; color: var(--text-primary); }
+        .logo-icon { width: 24px; height: 24px; fill: var(--cyan); }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: var(--transition); font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--cyan); }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1001; background: none; border: none; }
+        .hamburger span { width: 25px; height: 2px; background: var(--text-primary); transition: var(--transition); pointer-events: none; }
+
+        .hero { min-height: 100vh; display: flex; align-items: center; position: relative; padding-top: 80px; overflow: hidden; }
+        .hero-bg-shield { position: absolute; right: -10%; top: 50%; transform: translateY(-50%); width: 800px; height: 800px; opacity: 0.05; z-index: -1; fill: var(--cyan); filter: drop-shadow(0 0 50px var(--cyan)); }
+        .hero-content { max-width: 800px; position: relative; z-index: 2; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255, 61, 87, 0.1); border: 1px solid rgba(255, 61, 87, 0.3); color: var(--red); padding: 0.4rem 1rem; border-radius: 4px; font-size: 0.85rem; margin-bottom: 1.5rem; }
+        .hero h1 { font-size: clamp(3rem, 6vw, 4.5rem); margin-bottom: 1.5rem; }
+        .hero p { font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 2.5rem; max-width: 600px; }
+        .hero-ctas { display: flex; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; }
+        .trust-signals { display: flex; gap: 2rem; color: var(--text-secondary); font-size: 0.9rem; font-weight: 500; flex-wrap: wrap; }
+        .trust-signals span { display: flex; align-items: center; gap: 0.5rem; }
+        .live-counters { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 4rem; border-top: 1px solid var(--border); padding-top: 2rem; }
+        .counter-item { display: flex; flex-direction: column; gap: 0.5rem; }
+        .counter-val { font-size: 2rem; color: var(--cyan); font-weight: 700; }
+        .counter-label { font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; }
+
+        .dashboard-section { position: relative; }
+        .dashboard-panel { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; box-shadow: 0 20px 50px rgba(0,0,0,0.5); display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; position: relative; overflow: hidden; }
+        .dashboard-panel::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--cyan), transparent); }
+        .dash-header { grid-column: 1 / -1; font-family: var(--font-mono); font-size: 0.9rem; color: var(--cyan); border-bottom: 1px solid var(--border); padding-bottom: 1rem; display: flex; justify-content: space-between; }
+        .feed-container { height: 300px; overflow: hidden; position: relative; display: flex; flex-direction: column; gap: 0.5rem; mask-image: linear-gradient(to bottom, black 50%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%); }
+        .log-entry { font-family: var(--font-mono); font-size: 0.85rem; padding: 0.75rem; background: rgba(0,0,0,0.3); border-left: 3px solid var(--text-secondary); animation: slideDown 0.3s ease-out; }
+        .log-entry.blocked { border-color: var(--red); }
+        .log-entry.resolved { border-color: #00FF9D; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        .charts-container { display: flex; flex-direction: column; gap: 2rem; align-items: center; justify-content: center; }
+        .donut-wrapper { display: flex; align-items: center; gap: 2rem; width: 100%; justify-content: center; }
+        .donut-chart { width: 120px; height: 120px; border-radius: 50%; background: conic-gradient(var(--cyan) 0% 99.97%, var(--bg-primary) 99.97% 100%); display: flex; align-items: center; justify-content: center; position: relative; box-shadow: 0 0 20px rgba(0, 229, 255, 0.2); }
+        .donut-inner { width: 100px; height: 100px; border-radius: 50%; background: var(--bg-secondary); display: flex; align-items: center; justify-content: center; flex-direction: column; }
+        .donut-inner span { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--text-primary); }
+        .dash-footer { grid-column: 1 / -1; text-align: center; font-family: var(--font-mono); font-size: 0.9rem; color: var(--text-secondary); background: rgba(0, 229, 255, 0.05); padding: 1rem; border-radius: 4px; }
+
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-top: 4rem; }
+        .service-card { background: var(--bg-secondary); border: 1px solid var(--border); padding: 2.5rem; border-radius: 8px; transition: var(--transition); position: relative; overflow: hidden; }
+        .service-card:hover { transform: translateY(-5px); border-color: var(--cyan); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.1); background: linear-gradient(to bottom right, var(--bg-secondary), rgba(0, 229, 255, 0.05)); }
+        .service-icon { font-size: 2.5rem; margin-bottom: 1.5rem; display: inline-block; }
+        .service-card h3 { margin-bottom: 1rem; font-size: 1.3rem; }
+        .service-card p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.5rem; }
+        .service-link { color: var(--cyan); text-decoration: none; font-weight: 700; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.5rem; }
+
+        .why-row { display: flex; align-items: center; gap: 4rem; margin-bottom: 6rem; }
+        .why-row:nth-child(even) { flex-direction: row-reverse; }
+        .why-content { flex: 1; }
+        .why-visual { flex: 1; position: relative; }
+        .visual-box { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; height: 300px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .visual-box::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(0, 229, 255, 0.1) 0%, transparent 70%); }
+        .timer-display { font-family: var(--font-mono); font-size: 4rem; color: var(--cyan); text-shadow: 0 0 20px var(--cyan-glow); }
+        .split-visual { display: flex; width: 100%; height: 100%; }
+        .split-side { flex: 1; display: flex; align-items: center; justify-content: center; flex-direction: column; font-family: var(--font-mono); color: var(--text-secondary); gap: 1rem;}
+        .split-side:first-child { border-right: 1px dashed var(--border); }
+        .merge-icon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--bg-primary); padding: 1rem; border-radius: 50%; border: 1px solid var(--cyan); box-shadow: 0 0 20px var(--cyan-glow); z-index: 2;}
+
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 4rem; margin-top: 3rem; }
+        .testimonial-card { background: var(--bg-secondary); border: 1px solid var(--border); padding: 2rem; border-radius: 8px; }
+        .stars { color: #FFD700; margin-bottom: 1rem; letter-spacing: 2px; }
+        .quote { font-size: 1.05rem; font-style: italic; margin-bottom: 1.5rem; line-height: 1.7; }
+        .author { font-family: var(--font-display); font-weight: 700; color: var(--text-primary); }
+        .author-title { font-size: 0.85rem; color: var(--text-secondary); }
+        .industry-badge { display: inline-block; margin-top: 1rem; padding: 0.3rem 0.8rem; background: rgba(255,255,255,0.05); border-radius: 50px; font-size: 0.8rem; font-family: var(--font-mono); }
+        .logo-strip { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem; padding-top: 3rem; border-top: 1px solid var(--border); opacity: 0.5; filter: grayscale(100%); transition: var(--transition); }
+        .logo-strip:hover { opacity: 0.8; filter: grayscale(50%); }
+        .client-logo { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; }
+
+        .pricing-header { text-align: center; margin-bottom: 4rem; }
+        .toggle-container { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 2rem; font-family: var(--font-mono); font-size: 0.9rem; }
+        .toggle-switch { position: relative; width: 60px; height: 32px; background: var(--bg-secondary); border-radius: 32px; border: 1px solid var(--border); cursor: pointer; }
+        .toggle-input:focus-visible + .toggle-switch { outline: 2px solid var(--cyan); outline-offset: 4px; }
+        .toggle-slider { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; background: var(--cyan); border-radius: 50%; transition: var(--transition); }
+        input[type="checkbox"]:checked + .toggle-switch .toggle-slider { transform: translateX(28px); }
+        .toggle-input { display: none; }
+        .save-badge { color: #00FF9D; background: rgba(0, 255, 157, 0.1); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem;}
+
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; align-items: center; }
+        .pricing-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 3rem 2rem; position: relative; display: flex; flex-direction: column; height: 100%; }
+        .pricing-card.popular { border-color: var(--cyan); box-shadow: 0 0 30px rgba(0, 229, 255, 0.15); transform: scale(1.05); z-index: 2; background: #0A1224; }
+        .popular-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--cyan); color: var(--bg-primary); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 0.3rem 1rem; border-radius: 50px; box-shadow: 0 0 10px var(--cyan-glow); }
+        .plan-icon { font-size: 2rem; margin-bottom: 1rem; }
+        .plan-name { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .plan-desc { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 2rem; }
+        .plan-price { font-family: var(--font-mono); font-size: 3rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem; }
+        .price-val { transition: opacity 0.2s ease-in-out; }
+        .plan-price span { font-size: 1rem; color: var(--text-secondary); font-weight: 400; }
+        .plan-features { list-style: none; margin: 2rem 0; flex-grow: 1; }
+        .plan-features li { display: flex; gap: 0.75rem; margin-bottom: 1rem; font-size: 0.95rem; color: var(--text-primary); }
+        .feature-icon { color: var(--cyan); font-weight: bold; }
+        .feature-icon.cross { color: var(--text-secondary); opacity: 0.5; }
+        .pricing-card .btn { width: 100%; margin-top: auto; }
+
+        .urgency-section { background: linear-gradient(to right, #1A0B10, #0A0508); border-top: 1px solid rgba(255, 61, 87, 0.2); border-bottom: 1px solid rgba(255, 61, 87, 0.2); position: relative; }
+        .urgency-section::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--red); box-shadow: 0 0 15px var(--red); }
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; margin: 3rem 0; }
+        .stat-card { border-left: 2px solid rgba(255, 61, 87, 0.3); padding-left: 1.5rem; }
+        .stat-val { font-family: var(--font-mono); font-size: 2.5rem; color: var(--red); font-weight: 700; margin-bottom: 0.5rem; }
+        .stat-desc { font-size: 0.9rem; color: var(--text-secondary); }
+        .urgency-cta { text-align: center; margin-top: 3rem; }
+        .urgency-cta h3 { font-size: 1.8rem; margin-bottom: 1.5rem; }
+
+        .cta-section { background: linear-gradient(135deg, #050A14 0%, #061A29 100%); position: relative; overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .cta-container { max-width: 800px; margin: 0 auto; text-align: center; position: relative; z-index: 2; }
+        .availability-badge { display: inline-block; background: rgba(0, 229, 255, 0.1); color: var(--cyan); font-family: var(--font-mono); font-size: 0.85rem; padding: 0.4rem 1rem; border-radius: 4px; border: 1px solid var(--border); margin-bottom: 1.5rem; }
+        .audit-form { background: var(--bg-secondary); padding: 3rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 20px 40px rgba(0,0,0,0.5); text-align: left; margin-top: 3rem; position: relative; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+        .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-label { font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); }
+        .form-control { background: var(--bg-primary); border: 1px solid var(--border); color: var(--text-primary); font-family: var(--font-body); font-size: 1rem; padding: 0.8rem 1rem; border-radius: 6px; transition: var(--transition); }
+        .form-control:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 10px rgba(0, 229, 255, 0.1); }
+        .error-msg { color: var(--red); font-size: 0.8rem; display: none; margin-top: -0.25rem; }
+        .form-footer { text-align: center; margin-top: 2rem; font-size: 0.85rem; color: var(--text-secondary); }
+        .form-footer svg { width: 14px; height: 14px; vertical-align: middle; margin-right: 5px; fill: var(--text-secondary); }
+        .trust-icons { display: flex; justify-content: center; gap: 2rem; margin-top: 3rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary); opacity: 0.7; }
+        .success-state { display: none; text-align: center; padding: 4rem 2rem; }
+        .success-icon { font-size: 4rem; margin-bottom: 1rem; }
+
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-item { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 1rem; background: var(--bg-secondary); overflow: hidden; }
+        .faq-question { width: 100%; text-align: left; background: none; border: none; color: inherit; padding: 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; user-select: none; transition: background 0.2s ease; }
+        .faq-question:hover { background: rgba(0, 229, 255, 0.02); }
+        .faq-icon { color: var(--cyan); font-size: 1.5rem; transition: transform 0.3s ease; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background: var(--bg-primary); }
+        .faq-answer-inner { padding: 0 1.5rem 1.5rem 1.5rem; color: var(--text-secondary); border-top: 1px solid var(--border); margin-top: 1rem; padding-top: 1rem;}
+        .faq-item.active .faq-icon { transform: rotate(45deg); }
+
+        .footer { background: #03060C; padding: 5rem 0 2rem; border-top: 1px solid var(--border); font-size: 0.9rem; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 4rem; margin-bottom: 4rem; }
+        .footer-col h4 { font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 1.5rem; color: var(--text-primary); }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+        .footer-links a { color: var(--text-secondary); text-decoration: none; transition: var(--transition); }
+        .footer-links a:hover { color: var(--cyan); }
+        .footer-text { color: var(--text-secondary); margin-top: 1rem; margin-bottom: 1.5rem; max-width: 300px; }
+        .social-icons { display: flex; gap: 1rem; }
+        .social-icon { width: 32px; height: 32px; border-radius: 50%; background: var(--bg-secondary); display: flex; align-items: center; justify-content: center; color: var(--text-primary); text-decoration: none; transition: var(--transition); border: 1px solid var(--border); }
+        .social-icon:hover { border-color: var(--cyan); color: var(--cyan); }
+        .footer-bottom { border-top: 1px solid rgba(0, 229, 255, 0.2); padding-top: 2rem; display: flex; justify-content: space-between; color: var(--text-secondary); font-size: 0.8rem; box-shadow: inset 0 1px 0 rgba(0, 229, 255, 0.1); }
+        .footer-legal { display: flex; gap: 1.5rem; }
+        .footer-legal a { color: var(--text-secondary); text-decoration: none; }
+
+        @media (max-width: 1024px) { .pricing-card.popular { transform: scale(1); } .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+        @media (max-width: 768px) {
+            .nav-links, .nav-cta { display: none; }
+            .hamburger { display: flex; }
+            .nav-links.active { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--bg-primary); padding: 2rem; border-bottom: 1px solid var(--cyan); gap: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+            .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+            .hamburger.open span:nth-child(2) { opacity: 0; }
+            .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+            .hero h1 { font-size: 2.5rem; }
+            .dashboard-panel { grid-template-columns: 1fr; }
+            .why-row, .why-row:nth-child(even) { flex-direction: column; gap: 2rem; }
+            .form-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hex-grid"></div>
+    <div class="scanlines"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+                </svg>
+                <span>Get<span class="text-cyan">Secured</span></span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#dashboard">Threat Stats</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#cta-section">Contact</a></li>
+            </ul>
+
+            <div class="nav-cta" style="display: none;"></div>
+            <a href="#cta-section" class="btn btn-primary nav-cta hide-mobile">Get Free Audit</a>
+
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero" id="hero">
+        <svg class="hero-bg-shield" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+        </svg>
+
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge reveal">
+                    <span class="blink">🔴</span> <span id="typewriter"></span>
+                </div>
+                <h1 class="reveal">Cyber Attacks Don't Wait.<br><span class="cyan-gradient-text">Neither Do We.</span></h1>
+                <p class="reveal">GetSecured delivers enterprise-grade cybersecurity for businesses that can't afford a breach — real-time monitoring, instant response, and an iron-clad digital perimeter.</p>
+                
+                <div class="hero-ctas reveal">
+                    <a href="#cta-section" class="btn btn-primary">Get Your Free Security Audit</a>
+                    <a href="#dashboard" class="btn btn-ghost">Watch How It Works →</a>
+                </div>
+
+                <div class="trust-signals reveal">
+                    <span>✅ SOC 2 Certified</span>
+                    <span>🔒 ISO 27001 Compliant</span>
+                    <span>⚡ 24/7 Threat Response</span>
+                </div>
+
+                <div class="live-counters reveal">
+                    <div class="counter-item">
+                        <span class="counter-val font-mono" data-target="2847293">0</span>
+                        <span class="counter-label">Threats Blocked</span>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-val font-mono" data-target="99.97" data-decimal="true">0</span>
+                        <span class="counter-label">% Uptime</span>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-val font-mono">&lt;4 min</span>
+                        <span class="counter-label">Response Time</span>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-val font-mono" data-target="500" data-plus="true">0</span>
+                        <span class="counter-label">Clients Protected</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="section-padding dashboard-section" id="dashboard">
+        <div class="container reveal">
+            <h2 class="text-center" style="font-size: 1.5rem; color: var(--text-secondary); letter-spacing: 2px; text-transform: uppercase;">Global Threat Monitor — Live Simulation</h2>
+            
+            <div class="dashboard-panel mt-4">
+                <div class="dash-header">
+                    <span>SYSTEM.STATUS: [ACTIVE]</span>
+                    <span>AI_ENGINE: [ONLINE]</span>
+                </div>
+
+                <div>
+                    <h3 style="font-family: var(--font-mono); font-size: 1rem; margin-bottom: 1rem;">>_ Recent Threat Feed</h3>
+                    <div class="feed-container" id="threat-feed">
+                        </div>
+                </div>
+
+                <div class="charts-container">
+                    <div class="donut-wrapper">
+                        <div style="text-align: center;">
+                            <div class="donut-chart" style="background: conic-gradient(var(--red) 0% 43%, #FFA500 43% 71%, var(--cyan) 71% 100%);">
+                                <div class="donut-inner"><span style="font-size: 1rem;">AI<br>Analysis</span></div>
+                            </div>
+                            <p style="font-family: var(--font-mono); font-size: 0.8rem; margin-top: 1rem; color: var(--text-secondary);">Vectors</p>
+                        </div>
+                        
+                        <div style="text-align: center;">
+                            <div class="donut-chart">
+                                <div class="donut-inner"><span>99.9%</span></div>
+                            </div>
+                            <p style="font-family: var(--font-mono); font-size: 0.8rem; margin-top: 1rem; color: var(--cyan);">Response Rate</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-footer">
+                    GetSecured stopped <span id="dash-counter" class="text-cyan font-mono" style="font-weight: 700; font-size: 1.1rem;">14</span> attacks in the last 60 seconds.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="services">
+        <div class="container reveal">
+            <div class="text-center" style="max-width: 700px; margin: 0 auto;">
+                <h2>Complete Security Coverage. <span class="cyan-gradient-text">Zero Gaps.</span></h2>
+                <p class="text-muted" style="font-size: 1.1rem;">One platform. Every attack surface. Fully managed.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🛡️</div>
+                    <h3>Managed Detection & Response (MDR)</h3>
+                    <p>24/7 human + AI monitoring that detects and neutralizes threats before they reach your systems.</p>
+                    <a href="#cta-section" class="service-link">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔍</div>
+                    <h3>Vulnerability Assessment & Pen Testing</h3>
+                    <p>We find your weaknesses before attackers do — detailed reports and guided remediation included.</p>
+                    <a href="#cta-section" class="service-link">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">☁️</div>
+                    <h3>Cloud Security Management</h3>
+                    <p>Secure your AWS, Azure, and GCP environments with continuous misconfiguration detection and access control.</p>
+                    <a href="#cta-section" class="service-link">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔐</div>
+                    <h3>Identity & Access Management (IAM)</h3>
+                    <p>Zero-trust architecture, MFA enforcement, and privileged access management across your entire org.</p>
+                    <a href="#cta-section" class="service-link">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📧</div>
+                    <h3>Email & Phishing Defense</h3>
+                    <p>AI-powered email filtering that stops spear-phishing, BEC, and malware delivery with 99.4% accuracy.</p>
+                    <a href="#cta-section" class="service-link">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📋</div>
+                    <h3>Compliance & Risk Management</h3>
+                    <p>Stay audit-ready for SOC 2, ISO 27001, HIPAA, GDPR, and PCI-DSS with automated evidence collection.</p>
+                    <a href="#cta-section" class="service-link">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="why-us">
+        <div class="container">
+            <h2 class="text-center reveal" style="margin-bottom: 4rem;">Why 500+ Businesses Choose <span class="text-cyan">GetSecured</span></h2>
+
+            <div class="why-row reveal">
+                <div class="why-content">
+                    <h3>⚡ Sub-4-Minute Threat Response</h3>
+                    <p class="text-muted" style="font-size: 1.1rem; margin-top: 1rem;">Most breaches go undetected for 197 days. Our SOC team and AI engine detect, alert, and begin containment in under 4 minutes — guaranteed in your SLA.</p>
+                </div>
+                <div class="why-visual">
+                    <div class="visual-box">
+                        <div class="timer-display" id="mock-timer">03:59</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="why-row reveal">
+                <div class="why-content">
+                    <h3>🧠 AI + Human Intelligence, Combined</h3>
+                    <p class="text-muted" style="font-size: 1.1rem; margin-top: 1rem;">Our platform combines machine learning threat models trained on 2.8 billion data points with senior human analysts — so nothing slips through.</p>
+                </div>
+                <div class="why-visual">
+                    <div class="visual-box">
+                        <div class="split-visual">
+                            <div class="split-side"><span>[ AI ENGINE ]</span><span>Processing...</span></div>
+                            <div class="split-side"><span>[ SOC TEAM ]</span><span>Reviewing...</span></div>
+                        </div>
+                        <div class="merge-icon">🛡️</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="why-row reveal">
+                <div class="why-content">
+                    <h3>📊 Full Transparency Dashboard</h3>
+                    <p class="text-muted" style="font-size: 1.1rem; margin-top: 1rem;">You get a real-time client portal — see every alert, every action, every resolution. No black boxes. No surprises.</p>
+                </div>
+                <div class="why-visual">
+                    <div class="visual-box" style="padding: 1rem;">
+                        <div style="width: 100%; height: 100%; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-primary); padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                            <div style="width: 30%; height: 10px; background: var(--border); border-radius: 4px;"></div>
+                            <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-grow: 1;">
+                                <div style="flex: 1; background: rgba(0,229,255,0.1); border-radius: 4px;"></div>
+                                <div style="flex: 2; background: rgba(255,255,255,0.05); border-radius: 4px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: var(--bg-secondary); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);" id="testimonials">
+        <div class="container reveal">
+            <h2 class="text-center">Trusted by Teams That Can't Afford Downtime</h2>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="quote">"GetSecured caught a supply chain attack our previous vendor completely missed. The response was immediate. We haven't had a single incident in 18 months."</p>
+                    <div class="author">David Okonkwo</div>
+                    <div class="author-title">CTO, NexaFinance Ltd</div>
+                    <div class="industry-badge">🏦 Financial Services</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="quote">"The compliance module alone saved us 200+ hours during our SOC 2 audit. GetSecured isn't just security — it's peace of mind."</p>
+                    <div class="author">Sandra Emeka</div>
+                    <div class="author-title">Head of IT, HealthBridge Clinics</div>
+                    <div class="industry-badge">🏥 Healthcare</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="quote">"I used to get alerts from 5 different tools. Now it's one dashboard, one team, zero noise. GetSecured simplified everything."</p>
+                    <div class="author">Tunde Adeyemi</div>
+                    <div class="author-title">COO, LogistiQ Africa</div>
+                    <div class="industry-badge">🚚 Logistics</div>
+                </div>
+            </div>
+
+            <div class="logo-strip">
+                <div class="client-logo">NexaFinance</div>
+                <div class="client-logo">HealthBridge</div>
+                <div class="client-logo">LogistiQ</div>
+                <div class="client-logo">Stellarbank</div>
+                <div class="client-logo">CoreData</div>
+                <div class="client-logo">PharmaLink</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="pricing">
+        <div class="container reveal">
+            <div class="pricing-header">
+                <h2>Transparent Pricing. <span class="cyan-gradient-text">Enterprise Value.</span></h2>
+                <p class="text-muted" style="font-size: 1.1rem;">No hidden fees. Cancel anytime. Scale as you grow.</p>
+                
+                <div class="toggle-container">
+                    <span id="monthly-label" style="color: var(--text-primary);">Monthly</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" class="toggle-input" id="pricing-toggle" checked aria-label="Toggle Annual Pricing">
+                        <div class="toggle-slider"></div>
+                    </label>
+                    <span id="annual-label" class="text-muted">Annual <span class="save-badge">Save 20%</span></span>
+                </div>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="plan-icon">🔵</div>
+                    <h3 class="plan-name">SHIELD</h3>
+                    <p class="plan-desc">For small teams and startups</p>
+                    <div class="plan-price">$<span class="price-val" data-monthly="499" data-annual="399">399</span><span>/mo</span></div>
+                    
+                    <ul class="plan-features">
+                        <li><span class="feature-icon">✓</span> Up to 25 endpoints monitored</li>
+                        <li><span class="feature-icon">✓</span> Email & phishing defense</li>
+                        <li><span class="feature-icon">✓</span> Monthly vulnerability scan</li>
+                        <li><span class="feature-icon">✓</span> Security awareness training</li>
+                        <li><span class="feature-icon">✓</span> Email support (24hr response)</li>
+                        <li><span class="feature-icon cross">✗</span> <span class="text-muted">MDR / SOC monitoring</span></li>
+                        <li><span class="feature-icon cross">✗</span> <span class="text-muted">Compliance module</span></li>
+                    </ul>
+                    <a href="#cta-section" class="btn btn-ghost">Start Free Trial</a>
+                </div>
+
+                <div class="pricing-card popular">
+                    <div class="popular-badge">MOST POPULAR</div>
+                    <div class="plan-icon">🟦</div>
+                    <h3 class="plan-name">FORTRESS</h3>
+                    <p class="plan-desc">For growing businesses</p>
+                    <div class="plan-price">$<span class="price-val" data-monthly="1299" data-annual="1039">1039</span><span>/mo</span></div>
+                    
+                    <ul class="plan-features">
+                        <li><span class="feature-icon">✓</span> Up to 200 endpoints</li>
+                        <li><span class="feature-icon">✓</span> 24/7 MDR + SOC monitoring</li>
+                        <li><span class="feature-icon">✓</span> Cloud security (1 provider)</li>
+                        <li><span class="feature-icon">✓</span> Quarterly pen testing</li>
+                        <li><span class="feature-icon">✓</span> IAM + Zero Trust setup</li>
+                        <li><span class="feature-icon">✓</span> Compliance dashboard</li>
+                        <li><span class="feature-icon">✓</span> Priority support (1hr response)</li>
+                    </ul>
+                    <a href="#cta-section" class="btn btn-primary">Get Started</a>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="plan-icon">⬛</div>
+                    <h3 class="plan-name">CITADEL</h3>
+                    <p class="plan-desc">For large orgs & regulated industries</p>
+                    <div class="plan-price" style="font-size: 2.2rem; line-height: 1.3;">Custom</div>
+                    
+                    <ul class="plan-features" style="margin-top: 2.7rem;">
+                        <li><span class="feature-icon">✓</span> Unlimited endpoints</li>
+                        <li><span class="feature-icon">✓</span> Dedicated SOC analyst</li>
+                        <li><span class="feature-icon">✓</span> Multi-cloud security</li>
+                        <li><span class="feature-icon">✓</span> Monthly pen testing</li>
+                        <li><span class="feature-icon">✓</span> Custom compliance frameworks</li>
+                        <li><span class="feature-icon">✓</span> SLA: &lt;4 min response</li>
+                        <li><span class="feature-icon">✓</span> Executive security reports</li>
+                    </ul>
+                    <a href="#cta-section" class="btn btn-ghost">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding urgency-section">
+        <div class="container reveal">
+            <h2 class="text-center text-red" style="font-size: clamp(1.8rem, 3vw, 2.5rem);">The Cost of Waiting Is Higher Than You Think</h2>
+            
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-val">$4.88M</div>
+                    <div class="stat-desc">Average cost of a data breach (IBM 2024)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val">197 Days</div>
+                    <div class="stat-desc">Average time to detect a breach without monitoring</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val">60%</div>
+                    <div class="stat-desc">Small businesses close within 6 months of a major attack</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val">1 in 3</div>
+                    <div class="stat-desc">Businesses will experience a cyberattack this year</div>
+                </div>
+            </div>
+
+            <div class="urgency-cta">
+                <p style="font-size: 1.2rem; font-weight: 500; margin-bottom: 2rem;">Every day without proper cybersecurity is a day your business is at risk.</p>
+                <a href="#cta-section" class="btn btn-red" style="font-size: 1.1rem; padding: 1rem 3rem;">Get Protected Today →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding cta-section" id="cta-section">
+        <div class="container reveal">
+            <div class="cta-container">
+                <div class="availability-badge">LIMITED AVAILABILITY — 50 FREE AUDITS/MONTH</div>
+                <h2>Find Out How Vulnerable You Are — <span class="cyan-gradient-text">For Free</span></h2>
+                <p class="text-muted" style="font-size: 1.1rem; margin-top: 1rem;">Our experts will analyze your attack surface, identify critical vulnerabilities, and give you a prioritized action plan. No commitment. No sales pressure. Just answers.</p>
+
+                <form class="audit-form" id="audit-form" novalidate>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="fullName">Full Name</label>
+                            <input type="text" id="fullName" class="form-control" placeholder="John Doe" required>
+                            <span class="error-msg">Please enter your full name.</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="workEmail">Business Email</label>
+                            <input type="email" id="workEmail" class="form-control" placeholder="john@company.com" required>
+                            <span class="error-msg">Please enter a valid business email.</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="companyName">Company Name</label>
+                            <input type="text" id="companyName" class="form-control" placeholder="Acme Corp" required>
+                            <span class="error-msg">Please enter your company name.</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="companySize">Company Size</label>
+                            <select id="companySize" class="form-control" required>
+                                <option value="">Select size...</option>
+                                <option value="1-10">1-10 employees</option>
+                                <option value="11-50">11-50 employees</option>
+                                <option value="51-200">51-200 employees</option>
+                                <option value="201+">201+ employees</option>
+                            </select>
+                            <span class="error-msg">Please select your company size.</span>
+                        </div>
+                        <div class="form-group full">
+                            <label class="form-label" for="phone">Phone Number (Optional)</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="+1 (555) 000-0000">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1.2rem; font-size: 1.1rem;">Claim My Free Audit →</button>
+                    
+                    <div class="form-footer">
+                        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+                        Your data is encrypted and never shared. We'll contact you within 2 business hours.
+                    </div>
+                </form>
+
+                <div class="success-state" id="success-state">
+                    <div class="success-icon">✅</div>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Audit Request Received!</h3>
+                    <p class="text-muted" style="font-size: 1.1rem;">A GetSecured specialist will analyze your request and contact you within 2 business hours.</p>
+                </div>
+
+                <div class="trust-icons">
+                    <span>SOC 2 Type II</span>
+                    <span>ISO 27001</span>
+                    <span>GDPR Compliant</span>
+                    <span>256-bit SSL</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="faq">
+        <div class="container reveal">
+            <h2 class="text-center" style="margin-bottom: 3rem;">Common Questions, <span class="cyan-gradient-text">Honest Answers</span></h2>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">How quickly can GetSecured be deployed? <span class="faq-icon">+</span></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Most clients are fully onboarded within 48–72 hours. Our team handles the entire setup — you provide access, we do the rest.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">Do I need to replace my existing security tools? <span class="faq-icon">+</span></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">No. GetSecured integrates with your current stack — Microsoft 365, Google Workspace, CrowdStrike, Sentinel, and 60+ other platforms.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">What industries do you specialize in? <span class="faq-icon">+</span></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">We work across finance, healthcare, logistics, retail, legal, and professional services — all industries with heightened compliance needs.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">Is there a long-term contract? <span class="faq-icon">+</span></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">No lock-ins on Shield and Fortress plans. Enterprise contracts are annual. Cancel anytime with 30 days notice.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">What does the free audit include? <span class="faq-icon">+</span></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">External attack surface scan, phishing susceptibility test, dark web exposure check, and a 30-minute results call with a senior analyst.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">What's your guaranteed response time? <span class="faq-icon">+</span></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">For Fortress and Citadel clients, we guarantee threat containment initiation within 4 minutes of detection — backed by SLA credits.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">How is my data handled and stored? <span class="faq-icon">+</span></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">All client data is encrypted at rest and in transit, stored in SOC 2-certified data centers, and never used for any third-party purpose.</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo" style="margin-bottom: 1rem;">
+                        <svg class="logo-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+                        </svg>
+                        <span>Get<span class="text-cyan">Secured</span></span>
+                    </a>
+                    <p class="footer-text">GetSecured — Your Digital Shield in a Dangerous World.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
+                        <a href="#" class="social-icon" aria-label="Twitter">𝕏</a>
+                        <a href="#" class="social-icon" aria-label="YouTube">▶</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">MDR</a></li>
+                        <li><a href="#">Pen Testing</a></li>
+                        <li><a href="#">Cloud Security</a></li>
+                        <li><a href="#">IAM</a></li>
+                        <li><a href="#">Email Defense</a></li>
+                        <li><a href="#">Compliance</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul class="footer-links" style="font-family: var(--font-mono); font-size: 0.85rem;">
+                        <li style="color: var(--text-secondary);">📧 hello@getsecured.io</li>
+                        <li style="color: var(--text-secondary);">📞 +1 (800) GET-SECURE</li>
+                        <li style="color: var(--text-secondary);">📍 Lagos | London | New York</li>
+                    </ul>
+                    <a href="#cta-section" class="btn btn-ghost" style="padding: 0.5rem 1.5rem; margin-top: 1rem; font-size: 0.85rem;">Book a Call</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>© 2025 GetSecured Inc. All rights reserved.</div>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Staggered Hero Load & Scroll Observer
+            const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        observer.unobserve(entry.target);
+                        
+                        // Start counters when live-counters section is revealed
+                        if(entry.target.classList.contains('live-counters')) {
+                            startCounters();
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            const heroElements = document.querySelectorAll('.hero .reveal');
+            heroElements.forEach((el, index) => {
+                el.style.transitionDelay = `${index * 0.1}s`;
+            });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // 2. Navbar Scroll Effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 80) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // 3. Mobile Menu Toggle
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            
+            hamburger.addEventListener('click', () => {
+                const isOpen = hamburger.classList.toggle('open');
+                navLinks.classList.toggle('active');
+                hamburger.setAttribute('aria-expanded', isOpen);
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('open');
+                    navLinks.classList.remove('active');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // 4. Hero Counters
+            let countersStarted = false;
+            function startCounters() {
+                if(countersStarted) return;
+                countersStarted = true;
+                
+                const counters = document.querySelectorAll('.counter-val');
+                const speed = 2500;
+
+                counters.forEach(counter => {
+                    if(!counter.hasAttribute('data-target')) return;
+                    
+                    const target = parseFloat(counter.getAttribute('data-target'));
+                    const isDecimal = counter.getAttribute('data-decimal') === 'true';
+                    const hasPlus = counter.getAttribute('data-plus') === 'true';
+                    const startTime = performance.now();
+
+                    function updateCounter(currentTime) {
+                        const elapsedTime = currentTime - startTime;
+                        const progress = Math.min(elapsedTime / speed, 1);
+                        
+                        const easeOut = 1 - Math.pow(1 - progress, 4);
+                        const currentVal = target * easeOut;
+
+                        if (isDecimal) {
+                            counter.innerText = currentVal.toFixed(2);
+                        } else {
+                            counter.innerText = Math.floor(currentVal).toLocaleString();
+                        }
+
+                        if(hasPlus && progress === 1) counter.innerText += '+';
+
+                        if (progress < 1) {
+                            requestAnimationFrame(updateCounter);
+                        }
+                    }
+                    requestAnimationFrame(updateCounter);
+                });
+            }
+
+            // 5. Typewriter Effect
+            const typeText = "[ LIVE THREAT INTELLIGENCE ACTIVE ]";
+            const typeEl = document.getElementById('typewriter');
+            let typeIndex = 0;
+
+            function typeWriter() {
+                if (typeIndex < typeText.length) {
+                    typeEl.innerHTML += typeText.charAt(typeIndex);
+                    typeIndex++;
+                    setTimeout(typeWriter, 50);
+                }
+            }
+            setTimeout(typeWriter, 1000);
+
+            // 6. Live Threat Feed
+            const feedContainer = document.getElementById('threat-feed');
+            const threatTypes = ["Ransomware attempt", "DDoS mitigation", "Brute force login", "Malware signature", "SQL Injection blocked", "Phishing payload", "Unauthorized access"];
+            const origins = ["Eastern Europe", "APAC", "North America", "Unknown", "South America", "Middle East"];
+            const clients = ["Manufacturing Corp", "Healthcare Provider", "FinTech Startup", "Logistics Hub", "Retail Chain", "Gov Agency"];
+            
+            function addLog() {
+                const time = new Date().toLocaleTimeString('en-US', { hour12: false, hour: "numeric", minute: "numeric", second: "numeric" });
+                const type = threatTypes[Math.floor(Math.random() * threatTypes.length)];
+                const origin = origins[Math.floor(Math.random() * origins.length)];
+                const client = clients[Math.floor(Math.random() * clients.length)];
+                
+                const isBlocked = Math.random() > 0.1;
+                const status = isBlocked ? "BLOCKED" : "RESOLVED";
+                const statusIcon = isBlocked ? "🛑 Neutralized" : "✅ Mitigated";
+                const borderClass = isBlocked ? "blocked" : "resolved";
+                const colorClass = isBlocked ? "text-red" : "text-cyan";
+
+                const logDiv = document.createElement('div');
+                logDiv.className = `log-entry ${borderClass}`;
+                logDiv.innerHTML = `[${time}] <span class="${colorClass}">${status}</span> — ${type} | Origin: ${origin} | Client: ${client} | Status: ${statusIcon}`;
+
+                feedContainer.prepend(logDiv);
+
+                if (feedContainer.children.length > 8) {
+                    feedContainer.removeChild(feedContainer.lastChild);
+                }
+            }
+            
+            for(let i=0; i<5; i++) { addLog(); }
+            setInterval(addLog, 2000);
+
+            // Dashboard auto-increment counter
+            const dashCounter = document.getElementById('dash-counter');
+            let dashCount = 14;
+            setInterval(() => {
+                dashCount += Math.floor(Math.random() * 3) + 1;
+                dashCounter.innerText = dashCount;
+            }, 4000);
+
+            // Mock Timer
+            const mockTimer = document.getElementById('mock-timer');
+            let timerSeconds = 239; // 3:59
+            setInterval(() => {
+                timerSeconds--;
+                if(timerSeconds < 0) timerSeconds = 240;
+                const mins = Math.floor(timerSeconds / 60);
+                const secs = timerSeconds % 60;
+                mockTimer.innerText = `0${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            }, 1000);
+
+            // 7. Pricing Toggle
+            const pricingToggle = document.getElementById('pricing-toggle');
+            const priceVals = document.querySelectorAll('.price-val');
+            const monthlyLabel = document.getElementById('monthly-label');
+            const annualLabel = document.getElementById('annual-label');
+
+            pricingToggle.addEventListener('change', (e) => {
+                const isAnnual = e.target.checked;
+                
+                if(isAnnual) {
+                    annualLabel.style.color = "var(--text-primary)";
+                    monthlyLabel.style.color = "var(--text-secondary)";
+                } else {
+                    annualLabel.style.color = "var(--text-secondary)";
+                    monthlyLabel.style.color = "var(--text-primary)";
+                }
+
+                priceVals.forEach(price => {
+                    price.style.opacity = 0;
+                    setTimeout(() => {
+                        price.innerText = isAnnual ? price.getAttribute('data-annual') : price.getAttribute('data-monthly');
+                        price.style.opacity = 1;
+                    }, 200);
+                });
+            });
+
+            // 8. FAQ Accordion
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                const answer = item.querySelector('.faq-answer');
+                
+                question.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    
+                    faqItems.forEach(faq => {
+                        faq.classList.remove('active');
+                        faq.querySelector('.faq-answer').style.maxHeight = null;
+                        faq.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                    });
+
+                    if (!isActive) {
+                        item.classList.add('active');
+                        answer.style.maxHeight = answer.scrollHeight + "px";
+                        question.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            });
+
+            // 9. Form Validation & Web3Forms Backend Submission
+            const form = document.getElementById('audit-form');
+            const successState = document.getElementById('success-state');
+            const submitBtn = form.querySelector('button[type="submit"]');
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                let isValid = true;
+                
+                const inputs = form.querySelectorAll('input[required], select[required]');
+                
+                inputs.forEach(input => {
+                    const errorMsg = input.nextElementSibling;
+                    if (!input.checkValidity()) {
+                        isValid = false;
+                        input.style.borderColor = "var(--red)";
+                        if(errorMsg && errorMsg.classList.contains('error-msg')) {
+                            errorMsg.style.display = "block";
+                        }
+                    } else {
+                        input.style.borderColor = "var(--border)";
+                        if(errorMsg && errorMsg.classList.contains('error-msg')) {
+                            errorMsg.style.display = "none";
+                        }
+                    }
+                });
+
+                const emailInput = document.getElementById('workEmail');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if(emailInput.value && !emailRegex.test(emailInput.value)) {
+                    isValid = false;
+                    emailInput.style.borderColor = "var(--red)";
+                    emailInput.nextElementSibling.style.display = "block";
+                }
+
+                if (isValid) {
+                    const originalBtnText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = 'Securely Transmitting... ⏳';
+                    submitBtn.style.opacity = '0.7';
+                    submitBtn.style.pointerEvents = 'none';
+
+                    // Gather form data + Web3Forms Key
+                    const formData = {
+                        access_key: "f03688e3-b945-4f6a-97d1-8ed9a34e9d70",
+                        subject: "🚨 New Security Audit Request",
+                        from_name: "GetSecured Website",
+                        fullName: document.getElementById('fullName').value,
+                        workEmail: emailInput.value,
+                        companyName: document.getElementById('companyName').value,
+                        companySize: document.getElementById('companySize').value,
+                        phone: document.getElementById('phone').value
+                    };
+
+                    try {
+                        const response = await fetch('https://api.web3forms.com/submit', {
+                            method: 'POST',
+                            headers: { 
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json' 
+                            },
+                            body: JSON.stringify(formData)
+                        });
+
+                        const result = await response.json();
+
+                        if (result.success) {
+                            form.style.display = "none";
+                            successState.style.display = "block";
+                            successState.animate([
+                                { opacity: 0, transform: 'scale(0.9)' },
+                                { opacity: 1, transform: 'scale(1)' }
+                            ], { duration: 500, easing: 'ease-out' });
+                        } else {
+                            alert("Something went wrong. Please try again.");
+                            resetButton();
+                        }
+                    } catch (error) {
+                        console.error("Submission Error:", error);
+                        alert("Could not connect to the server. Make sure you have an internet connection.");
+                        resetButton();
+                    }
+
+                    function resetButton() {
+                        submitBtn.innerHTML = originalBtnText;
+                        submitBtn.style.opacity = '1';
+                        submitBtn.style.pointerEvents = 'auto';
+                    }
+                }
+            });
+
+            // Clear errors on input
+            form.querySelectorAll('input, select').forEach(input => {
+                input.addEventListener('input', () => {
+                    input.style.borderColor = "var(--cyan)";
+                    const errorMsg = input.nextElementSibling;
+                    if(errorMsg && errorMsg.classList.contains('error-msg')) {
+                        errorMsg.style.display = "none";
+                    }
+                });
+                
+                input.addEventListener('blur', () => {
+                    if(input.checkValidity()) {
+                        input.style.borderColor = "var(--border)";
+                    }
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
